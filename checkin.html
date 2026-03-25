@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Check-in | Student Burnout Detection System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">Burnout<span>Detect</span></div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="checkin.html" class="active">Check-in</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="focus.html">Focus</a></li>
+            <li><a href="relief.html">Relief</a></li>
+            <li><a href="research.html">Research</a></li>
+        </ul>
+        <div class="hamburger">
+            <span></span><span></span><span></span>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Check-in Section -->
+        <section id="checkin" class="view active fade-in">
+            <div class="container">
+                <h2>Daily Check-in</h2>
+                <p class="subtitle">Log your daily metrics to analyze your well-being.</p>
+                
+                <div class="split-layout">
+                    <div class="form-card">
+                        <form id="checkin-form" class="cards-form">
+                            <div class="form-group question-card">
+                                <label>How is your mood today?</label>
+                                <div class="emoji-selector">
+                                    <label><input type="radio" name="mood" value="Happy" required> <span class="emoji-btn">😊 Happy</span></label>
+                                    <label><input type="radio" name="mood" value="Neutral"> <span class="emoji-btn">😐 Neutral</span></label>
+                                    <label><input type="radio" name="mood" value="Stressed"> <span class="emoji-btn">😫 Stressed</span></label>
+                                    <label><input type="radio" name="mood" value="Sad"> <span class="emoji-btn">😢 Sad</span></label>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group question-card">
+                                <label>Energy Level (1-10)</label>
+                                <div class="slider-container">
+                                    <input type="range" id="energy" min="1" max="10" value="5" oninput="document.getElementById('energy-val').innerText=this.value">
+                                    <span id="energy-val" class="bold-val">5</span>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group question-card">
+                                    <label>Sleep Hours</label>
+                                    <input type="number" id="sleep" min="0" max="24" step="0.5" placeholder="e.g. 7" required>
+                                </div>
+                                <div class="form-group question-card">
+                                    <label>Study Hours</label>
+                                    <input type="number" id="study" min="0" max="24" step="0.5" placeholder="e.g. 5" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group question-card">
+                                    <label>Break Time (hours)</label>
+                                    <input type="number" id="break" min="0" max="24" step="0.5" placeholder="e.g. 1.5" required>
+                                </div>
+                                <div class="form-group question-card">
+                                    <label>Screen Time (outside study)</label>
+                                    <input type="number" id="screentime" min="0" max="24" step="0.5" placeholder="e.g. 3" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group question-card">
+                                <label>Physical Activity?</label>
+                                <div class="radio-group mb-2">
+                                    <label class="custom-radio"><input type="radio" name="physical" value="Yes" required onclick="document.getElementById('phys-details').style.display='block'"> <span>Yes</span></label>
+                                    <label class="custom-radio"><input type="radio" name="physical" value="No" onclick="document.getElementById('phys-details').style.display='none'"> <span>No</span></label>
+                                </div>
+                                <div id="phys-details" style="display:none; margin-top:10px;">
+                                    <input type="text" id="physical-desc" placeholder="What did you do? (e.g. Gym, Yoga, Soccer)" style="width: 100%;" />
+                                </div>
+                            </div>
+                            
+                            <div class="form-group question-card">
+                                <label>Social Interaction Level</label>
+                                <div class="emoji-selector">
+                                    <label><input type="radio" name="social" value="Low" required> <span class="emoji-btn">🌧️ Low</span></label>
+                                    <label><input type="radio" name="social" value="Medium"> <span class="emoji-btn">⛅ Medium</span></label>
+                                    <label><input type="radio" name="social" value="High"> <span class="emoji-btn">☀️ High</span></label>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group question-card">
+                                <label>Overwhelm Level (1-10)</label>
+                                <div class="slider-container">
+                                    <input type="range" id="overwhelm" min="1" max="10" value="5" oninput="document.getElementById('overwhelm-val').innerText=this.value">
+                                    <span id="overwhelm-val" class="bold-val">5</span>
+                                </div>
+                            </div>
+                            
+                            <button type="submit" class="cta-btn submit-btn">Analyze My Day</button>
+                        </form>
+                    </div>
+
+                    <!-- Results Panel -->
+                    <div class="results-card" id="results-panel" style="display:none;">
+                        <h3>Analysis Result</h3>
+                        <div class="score-ring">
+                            <svg viewBox="0 0 36 36" class="circular-chart">
+                                <path class="circle-bg"
+                                    d="M18 2.0845
+                                    a 15.9155 15.9155 0 0 1 0 31.831
+                                    a 15.9155 15.9155 0 0 1 0 -31.831"
+                                />
+                                <path class="circle" id="score-circle"
+                                    stroke-dasharray="0, 100"
+                                    d="M18 2.0845
+                                    a 15.9155 15.9155 0 0 1 0 31.831
+                                    a 15.9155 15.9155 0 0 1 0 -31.831"
+                                />
+                                <text x="18" y="20.35" class="percentage" id="score-text">0%</text>
+                            </svg>
+                            <p class="score-label">Burnout Risk Score</p>
+                        </div>
+                        <div id="risk-badge" class="badge">Checking...</div>
+                        <p id="ai-message" class="ai-msg"></p>
+                        
+                        <div class="suggestions-box">
+                            <h4>Recommendations</h4>
+                            <ul id="suggestions-list">
+                                <!-- Populated dynamically -->
+                            </ul>
+                        </div>
+                        
+                        <div class="emergency-reset" id="emergency-section" style="display:none;">
+                            <h4>🆘 Emergency Reset Plan</h4>
+                            <p>Try box breathing: Inhale 4s, Hold 4s, Exhale 4s, Hold 4s. Step away from the screen for 10 mins right now.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="toast-container"></div>
+    <script src="script.js"></script>
+</body>
+</html>

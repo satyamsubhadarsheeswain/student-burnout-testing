@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relaxation Hub | Student Burnout Detection System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .relief-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background-image: url('assets/relief_zen.png');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.2;
+            z-index: 0;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="relief-bg"></div>
+    <nav class="navbar" style="position:relative; z-index:3;">
+        <div class="logo">Burnout<span>Detect</span></div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="checkin.html">Check-in</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="focus.html">Focus</a></li>
+            <li><a href="relief.html" class="active">Relief</a></li>
+            <li><a href="research.html">Research</a></li>
+        </ul>
+        <div class="hamburger">
+            <span></span><span></span><span></span>
+        </div>
+    </nav>
+
+    <main style="position:relative; z-index:3;">
+        <section id="relief" class="view active fade-in">
+            <div class="container text-center">
+                <h2>Relaxation Hub</h2>
+                <p class="subtitle">Take a moment to reset your mind and regulate your nervous system.</p>
+                
+                <div class="split-layout" style="gap: 3rem; margin-top: 3rem;">
+                    <!-- Breathing Guide Card -->
+                    <div class="form-card breathing-card stagger-item" style="flex: 1; min-height: 450px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: rgba(10, 10, 20, 0.6); backdrop-filter: blur(15px);">
+                        <h3>Deep Breathing Guide</h3>
+                        <p class="mb-4" style="font-size: 0.9rem; opacity: 0.8;">Follow the 4-7-8 rhythm: Inhale 4s, Hold 7s, Exhale 8s.</p>
+                        
+                        <div class="breathing-circle-container">
+                            <div id="breathing-circle" class="breathing-circle"></div>
+                            <div id="breathing-text" class="breathing-status">Breathe In...</div>
+                        </div>
+                        
+                        <div class="mt-4">
+                            <button id="start-breathing" class="cta-btn primary-glow">Start Session</button>
+                            <button id="toggle-breathing-settings" class="icon-btn ml-3" title="Customize Pattern">⚙️</button>
+                        </div>
+                        
+                        <div id="breathing-settings" style="display:none; width: 100%; margin-top: 2rem; background: rgba(255,255,255,0.05); padding: 1rem; border-radius: 12px; font-size: 0.8rem;">
+                            <div class="flex-between mb-2">
+                                <span>Inhale: <span id="val-inhale">4</span>s</span>
+                                <input type="range" id="input-inhale" min="2" max="10" value="4">
+                            </div>
+                            <div class="flex-between mb-2">
+                                <span>Hold: <span id="val-hold">7</span>s</span>
+                                <input type="range" id="input-hold" min="0" max="15" value="7">
+                            </div>
+                            <div class="flex-between">
+                                <span>Exhale: <span id="val-exhale">8</span>s</span>
+                                <input type="range" id="input-exhale" min="2" max="15" value="8">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Stress Vent Card -->
+                    <div class="results-card vent-card stagger-item" style="flex: 1; background: rgba(10, 10, 20, 0.6); backdrop-filter: blur(15px);">
+                        <h3 style="text-align: left; color: var(--accent-blue);">Mental Stress Vent</h3>
+                        <p style="text-align: left; color: #a1a1aa; font-size: 0.9rem; margin-bottom: 1.5rem;">Type whatever is bothering you into the field below. Once you click "Release", your worries will physically dissolve into the void.</p>
+                        
+                        <div class="vent-container" id="vent-box-container">
+                            <textarea id="stress-vent-input" placeholder="I feel overwhelmed because..."></textarea>
+                        </div>
+                        
+                        <div class="text-right mt-3">
+                            <button id="release-stress" class="cta-btn secondary-glow">Release into Void</button>
+                        </div>
+                    </div>
+
+                    <!-- Phase 10: Peer Support Circle -->
+                    <div class="glass-card stagger-item" style="margin-top: 3rem; border-top: 3px solid var(--accent-blue);">
+                        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 1.5rem;">
+                            <span style="font-size: 1.5rem;">🤝</span>
+                            <h3 style="margin: 0;">Peer Support Circle</h3>
+                        </div>
+                        <p style="font-size: 0.85rem; opacity: 0.7; margin-bottom: 1.5rem;">An anonymous space to share coping strategies with simulated peers. You are not alone.</p>
+                        
+                        <div id="support-list" style="max-height: 300px; overflow-y: auto; margin-bottom: 1.5rem; padding-right: 10px;">
+                            <div class="glass-card" style="padding: 1rem; margin-bottom: 1rem; opacity: 0.8;">
+                                <div style="font-size: 0.7rem; color: var(--accent-blue); margin-bottom: 4px;">Anonymous Student</div>
+                                <p style="font-size: 0.85rem; margin: 0;">Remember to drink water! It actually helps with focus more than caffeine sometimes.</p>
+                            </div>
+                            <div class="glass-card" style="padding: 1rem; margin-bottom: 1rem; opacity: 0.8;">
+                                <div style="font-size: 0.7rem; color: var(--accent-blue); margin-bottom: 4px;">Anonymous Student</div>
+                                <p style="font-size: 0.85rem; margin: 0;">Anyone else feeling the mid-term burn? We got this, just two more weeks!</p>
+                            </div>
+                        </div>
+
+                        <div style="display: flex; gap: 10px;">
+                            <input type="text" id="support-input" placeholder="Share an encouraging thought..." style="flex: 1; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 0.8rem; color: white;">
+                            <button class="cta-btn primary-glow" onclick="addPeerSupportMessage()" style="padding: 0.8rem 1.5rem;">Share</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="toast-container"></div>
+    <script src="script.js"></script>
+</body>
+</html>

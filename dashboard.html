@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Student Burnout Detection System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">Burnout<span>Detect</span></div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="checkin.html">Check-in</a></li>
+            <li><a href="dashboard.html" class="active">Dashboard</a></li>
+            <li><a href="focus.html">Focus</a></li>
+            <li><a href="relief.html">Relief</a></li>
+            <li><a href="research.html">Research</a></li>
+        </ul>
+        <div class="hamburger">
+            <span></span><span></span><span></span>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="view active fade-in">
+            <div class="container">
+                <div class="dashboard-header">
+                    <h2>Your Analytics Dashboard</h2>
+                    <div class="stats-row">
+                        <div class="stat-badge stagger-item">🔥 <span id="streak-count">0</span> Day Streak</div>
+                        <div class="stat-badge stagger-item">📝 <span id="total-logs">0</span> Total Logs</div>
+                        <button class="cta-btn outline-btn stagger-item" onclick="printWeeklyReport()" style="padding: 0.5rem 1rem; font-size: 0.8rem;">📄 Download PDF Report</button>
+                        <div class="portability-btns stagger-item" style="display: flex; gap: 8px;">
+                            <button class="icon-btn tiny-btn" onclick="exportData()" title="Backup Data (JSON)">💾</button>
+                            <button class="icon-btn tiny-btn" onclick="document.getElementById('import-file').click()" title="Restore Data (JSON)">📂</button>
+                            <input type="file" id="import-file" style="display:none" onchange="importData(this)">
+                        </div>
+                    </div>
+                </div>
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <h3>Mood & Energy Trends</h3>
+                        <canvas id="moodChart"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h3>Study vs Break Balance</h3>
+                        <canvas id="balanceChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Phase 8: Advanced Insights -->
+                <div class="advanced-insights-grid" style="display: grid; grid-template-columns: 1.5fr 1fr; gap: 2rem; margin-top: 3rem;">
+                    <div class="glass-card stagger-item" id="heatmap-panel">
+                        <div class="header-flex" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                            <h3>Monthly Consistency Matrix</h3>
+                            <div class="legend" style="display: flex; gap: 8px; align-items: center;">
+                                <div style="display: flex; gap: 4px;">
+                                    <div style="width: 10px; height: 10px; border-radius: 2px; background: #1e293b;" title="No Data"></div>
+                                    <div style="width: 10px; height: 10px; border-radius: 2px; background: #10b981;" title="Good"></div>
+                                </div>
+                                <span style="font-size: 0.65rem; opacity: 0.6; margin-left: 8px;">-- Peer Echo Active --</span>
+                            </div>
+                        </div>
+                        <div id="mood-heatmap" style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px;">
+                            <!-- Grid cells injected by JS -->
+                        </div>
+                    </div>
+
+                    <div class="glass-card stagger-item" id="behavioral-insights">
+                        <h3>Dynamic Patterns</h3>
+                        <div id="insight-list" style="margin-top: 1.5rem; display: flex; flex-direction: column; gap: 1rem;">
+                            <p class="text-muted">Analyzing correlation patterns...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card stagger-item" style="margin-top: 2rem; text-align: center;">
+                    <div style="display: flex; justify-content: space-around; align-items: center;">
+                        <div>
+                            <p class="text-muted" style="font-size: 0.8rem; text-transform: uppercase;">Peak Energy Window</p>
+                            <h2 style="font-size: 2.2rem; margin: 0; background: linear-gradient(90deg, #00f0ff, #9d4edd); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;" id="peak-hour">10:00 AM</h2>
+                        </div>
+                        <div style="width: 1px; height: 50px; background: rgba(255,255,255,0.1);"></div>
+                        <div>
+                            <p class="text-muted" style="font-size: 0.8rem; text-transform: uppercase;">Energy Consistency</p>
+                            <h2 style="font-size: 2.2rem; margin: 0; background: linear-gradient(90deg, #10b981, #00f0ff); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;" id="consistency-score">--%</h2>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phase 10: Grandmaster Forecast -->
+                <div class="glass-card stagger-item" style="margin-top: 2rem; background: linear-gradient(145deg, rgba(10,10,20,0.8), rgba(0, 240, 255, 0.05));">
+                    <h3>AI Energy Forecast (Next 7 Days)</h3>
+                    <div id="nexus-forecast-grid" style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; margin-top: 1.5rem;">
+                        <!-- Forecast days injected by JS -->
+                    </div>
+                    <p id="forecast-summary" style="margin-top: 1rem; font-size: 0.85rem; opacity: 0.8; font-style: italic;">Calibrating Nexus trajectory...</p>
+                </div>
+            </div>
+            </div>
+        </section>
+
+        <!-- Hidden Printable Report -->
+        <div id="printable-report" style="display:none;">
+            <div style="padding: 40px; color: #000; background: #fff; font-family: sans-serif;">
+                <h1 style="border-bottom: 2px solid #00f0ff; padding-bottom: 10px;">Weekly Student Wellbeing Report</h1>
+                <p>Generated on: <span id="report-date"></span></p>
+                
+                <div style="margin-top: 20px;">
+                    <h3>Summary Metrics</h3>
+                    <p>Current Streak: <span id="report-streak"></span> Days</p>
+                    <p>Total Check-ins: <span id="report-total"></span></p>
+                </div>
+
+                <div style="margin-top: 20px;">
+                    <h3>Recent History (Last 7 Days)</h3>
+                    <table style="width: 100%; border-collapse: collapse;">
+                        <thead>
+                            <tr style="background: #f0f0f0;">
+                                <th style="border: 1px solid #ddd; padding: 8px;">Date</th>
+                                <th style="border: 1px solid #ddd; padding: 8px;">Burnout Score</th>
+                                <th style="border: 1px solid #ddd; padding: 8px;">Energy</th>
+                                <th style="border: 1px solid #ddd; padding: 8px;">Study Hrs</th>
+                            </tr>
+                        </thead>
+                        <tbody id="report-table-body">
+                            <!-- Populated via JS -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div style="margin-top: 30px; padding: 20px; background: #f9f9f9; border-radius: 10px;">
+                    <h3>AI Perspective</h3>
+                    <p id="report-ai-msg">Stay consistent with your breaks. Your trend is currently stable.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Phase 16: Nexus AI Chatbot Widget -->
+    <div id="nexus-chat-widget" class="glass-card stagger-item">
+        <div class="chat-header">
+            <div style="display: flex; align-items: center; gap: 10px;">
+                <div class="status-dot green"></div>
+                <strong>Dr. Nexus AI</strong>
+            </div>
+            <button class="icon-btn tiny-btn" onclick="toggleChat()">✕</button>
+        </div>
+        <div id="chat-messages" class="chat-messages">
+            <div class="message bot">
+                <strong>Welcome back!</strong> I'm Dr. Nexus. 
+                <ul>
+                    <li>How can I help you optimize your focus today?</li>
+                    <li>Would you like a personalized <strong>Wellbeing Audit</strong>?</li>
+                </ul>
+            </div>
+        </div>
+        <div class="chat-input-area">
+            <div class="quick-actions">
+                <button onclick="sendQuickMsg('How am I doing?')">Analyze Me</button>
+                <button onclick="sendQuickMsg('How to rest?')">Break Tips</button>
+            </div>
+            <div style="display: flex; gap: 8px;">
+                <input type="text" id="chat-input" placeholder="Ask Dr. Nexus..." onkeypress="if(event.key==='Enter') sendMessage()">
+                <button class="icon-btn" onclick="sendMessage()">🚀</button>
+            </div>
+        </div>
+    </div>
+    <button id="chat-toggle-btn" onclick="toggleChat()">💬</button>
+
+    <style>
+        #nexus-chat-widget {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 320px;
+            height: 450px;
+            display: none;
+            flex-direction: column;
+            padding: 0;
+            overflow: hidden;
+            z-index: 1000;
+            border: 1px solid var(--accent-blue);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        .chat-header {
+            padding: 15px;
+            background: rgba(0, 240, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .chat-messages {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .message {
+            padding: 10px 14px;
+            border-radius: 12px;
+            max-width: 85%;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            color: rgba(255,255,255,0.9);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .message.bot {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(157, 78, 221, 0.3);
+            align-self: flex-start;
+            border-bottom-left-radius: 2px;
+        }
+        .message.bot strong {
+            color: var(--accent-blue);
+        }
+        .message.bot ul {
+            margin: 8px 0 0 18px;
+            padding: 0;
+        }
+        .message.user {
+            background: var(--accent-blue);
+            color: #0b0f19;
+            align-self: flex-end;
+            border-bottom-right-radius: 2px;
+            font-weight: 600;
+        }
+        .chat-input-area {
+            padding: 15px;
+            background: rgba(255,255,255,0.03);
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        .quick-actions {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 10px;
+            overflow-x: auto;
+        }
+        .quick-actions button {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            white-space: nowrap;
+            cursor: pointer;
+        }
+        #chat-input {
+            flex: 1;
+            background: rgba(0,0,0,0.2);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: white;
+            padding: 8px;
+            border-radius: 6px;
+        }
+        #chat-toggle-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--accent-blue);
+            color: #0f172a;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 999;
+            box-shadow: 0 5px 15px rgba(0, 240, 255, 0.4);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+        #chat-toggle-btn:hover { transform: scale(1.1); }
+    </style>
+
+    <div id="toast-container"></div>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Focus Timer | Student Burnout Detection System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .view.active {
+            position: relative;
+            z-index: 2;
+        }
+        .bg-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background-image: url('clark-tibbs.jpg');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.2; /* Subtle cinematic background */
+            pointer-events: none;
+        }
+        /* Study Mirror Silhouette */
+        .study-mirror {
+            position: fixed;
+            bottom: 0;
+            right: 5%;
+            width: 400px;
+            height: 500px;
+            background: radial-gradient(circle at 50% 100%, rgba(0, 240, 255, 0.1), transparent 70%);
+            mask-image: linear-gradient(to top, black, transparent);
+            -webkit-mask-image: linear-gradient(to top, black, transparent);
+            z-index: 1;
+            opacity: 0.5;
+            pointer-events: none;
+        }
+        .mirror-silhouette {
+            width: 100%;
+            height: 100%;
+            background: url('clark-tibbs.jpg'); /* Enhanced artistic silhouette */
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: bottom;
+            filter: none;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-overlay"></div>
+    <div class="study-mirror"><div class="mirror-silhouette"></div></div>
+    <nav class="navbar" style="position:relative; z-index:3;">
+        <div class="logo">Burnout<span>Detect</span></div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="checkin.html">Check-in</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="focus.html" class="active">Focus</a></li>
+            <li><a href="relief.html">Relief</a></li>
+            <li><a href="research.html">Research</a></li>
+        </ul>
+        <div class="hamburger">
+            <span></span><span></span><span></span>
+        </div>
+    </nav>
+
+    <main style="position:relative; z-index:3;">
+        <!-- Focus Section -->
+        <section id="focus" class="view active fade-in">
+            <div class="container">
+                <h2>Productivity Workspace</h2>
+                <p class="subtitle">Use the integrated timer to focus and take persistent notes concurrently.</p>
+                
+                <div class="split-layout">
+                    <!-- Timer Card -->
+                    <div class="form-card timer-card" style="background: rgba(10, 10, 20, 0.7); backdrop-filter: blur(10px); padding: 2rem; border-radius: 20px;">
+                        <div class="timer-mode-selector">
+                            <button id="mode-pomodoro" class="mode-btn active">Pomodoro</button>
+                            <button id="mode-shortbreak" class="mode-btn">Break</button>
+                            <button id="mode-stopwatch" class="mode-btn">Stopwatch</button>
+                        </div>
+
+                        <!-- Focus Guardian SVG -->
+                        <div class="guardian-container">
+                            <svg id="focus-guardian" viewBox="0 0 100 100" width="100" height="100">
+                                <circle cx="50" cy="50" r="40" fill="rgba(21, 27, 41, 0.8)" stroke="var(--accent-blue)" stroke-width="2" />
+                                <g id="guardian-eyes">
+                                    <ellipse cx="35" cy="45" rx="5" ry="8" fill="var(--accent-blue)" class="eye" id="eye-l" />
+                                    <ellipse cx="65" cy="45" rx="5" ry="8" fill="var(--accent-blue)" class="eye" id="eye-r" />
+                                </g>
+                                <path d="M40 70 Q50 75 60 70" stroke="var(--accent-blue)" stroke-width="2" fill="none" id="guardian-mouth" />
+                                <circle cx="50" cy="50" r="45" fill="none" stroke="var(--accent-blue)" stroke-width="1" stroke-dasharray="5 5" opacity="0.3">
+                                    <animateTransform attributeName="transform" type="rotate" from="0 50 50" to="360 50 50" dur="10s" repeatCount="indefinite" />
+                                </circle>
+                            </svg>
+                            <div class="guardian-status" id="guardian-status">Ready to Focus</div>
+                        </div>
+                        
+                        <div class="timer-setup" id="timer-setup-box">
+                            <label>Focus Time: <input type="number" id="custom-minutes" value="25" min="1" max="180"> min</label>
+                        </div>
+                        
+                        <div class="timer-display">
+                            <span id="time-display">25:00</span>
+                        </div>
+                        
+                        <div class="timer-controls">
+                            <button id="btn-start" class="cta-btn">Start</button>
+                            <button id="btn-pause" class="cta-btn" style="display:none;">Pause</button>
+                            <button id="btn-reset" class="submit-btn outline">Reset</button>
+                        </div>
+
+                        <div class="mt-4" style="border-top: 1px solid rgba(255,255,255,0.05); padding-top: 1rem;">
+                            <label class="switch-container" style="display: flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer;">
+                                <span style="font-size: 0.8rem; opacity: 0.8;">Distraction-Free Mode</span>
+                                <input type="checkbox" id="deep-work-toggle" style="width: 40px; height: 20px;">
+                            </label>
+                        </div>
+
+                        <!-- Zen Audio Player -->
+                        <div class="audio-player mt-4">
+                            <p style="font-size: 0.8rem; opacity: 0.7; margin-bottom: 0.5rem;">Ambient Focus Sounds</p>
+                            <div class="audio-controls">
+                                <button class="audio-btn" data-sound="lofi" title="Lofi Beats">🎵</button>
+                                <button class="audio-btn" data-sound="rain" title="Rainfall">🌧️</button>
+                                <button class="audio-btn" data-sound="forest" title="Forest Ambience">🌳</button>
+                                <button class="audio-btn" data-sound="white" title="White Noise">💨</button>
+                                <button id="stop-audio" class="audio-btn stop" title="Stop Music" style="display:none;">⏹️</button>
+                            </div>
+                            <audio id="ambient-audio" loop></audio>
+                        </div>
+                    </div>
+
+                    <!-- Notes Card -->
+                    <div class="results-card notes-card" style="background: rgba(10, 10, 20, 0.7); backdrop-filter: blur(10px);">
+                        <h3 style="color: var(--accent-blue); margin-bottom: 1rem; text-align: left;">Auto-saving Notes</h3>
+                        <textarea id="focus-notes" placeholder="Write down tasks, takeaways, or quick thoughts here..."></textarea>
+                    </div>
+
+                    <!-- Phase 10: Smart Study Planner -->
+                    <div class="glass-card stagger-item" style="margin-top: 1.5rem; border-top: 2px solid var(--accent-purple);">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                            <h3 style="color: var(--accent-purple); margin: 0;">🧠 Smart Study Planner</h3>
+                            <button class="icon-btn tiny-btn" onclick="generateStudySchedule()">Auto-Generate</button>
+                        </div>
+                        <p style="font-size: 0.8rem; opacity: 0.7; margin-bottom: 1rem;">Optimizes rest cycles based on subject complexity.</p>
+                        <div id="planner-output" style="font-size: 0.85rem; padding: 10px; border-radius: 8px; background: rgba(255,255,255,0.03);">
+                            <em>Click "Auto-Generate" to align your schedule with your current energy levels.</em>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Break Arcade (Hidden by default) -->
+                <div id="break-arcade" class="arcade-card mt-4" style="display:none; background: rgba(10, 10, 20, 0.8); backdrop-filter: blur(20px); border: 2px solid var(--success); border-radius: 20px; padding: 2rem; position: relative; overflow: hidden;">
+                    <div style="display:flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                        <h3 style="color: var(--success); margin: 0;">✨ Starlight Collector (Break Game)</h3>
+                        <div style="color: #fff; font-weight: bold;">Score: <span id="arcade-score">0</span></div>
+                    </div>
+                    <p style="font-size: 0.9rem; opacity: 0.7; margin-bottom: 1rem;">Move your mouse to collect the glowing stars. Relax and let your mind wander.</p>
+                    <canvas id="arcade-canvas" style="width: 100%; height: 200px; background: rgba(0,0,0,0.4); border-radius: 10px; cursor: none;"></canvas>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="toast-container"></div>
+    <script src="script.js"></script>
+</body>
+</html>

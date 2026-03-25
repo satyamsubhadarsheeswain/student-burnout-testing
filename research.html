@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Research | Student Burnout Detection System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .research-hero {
+            width: 100%;
+            height: 300px;
+            background-image: url('dan-dimmock.jpg');
+            background-size: cover;
+            background-position: center;
+            border-radius: 20px;
+            margin-bottom: 3rem;
+            position: relative;
+            box-shadow: 0 10px 40px rgba(157, 78, 221, 0.4);
+        }
+        .research-hero::after {
+            content: '';
+            position: absolute;
+            top:0; left:0; width:100%; height:100%;
+            background: linear-gradient(to top, var(--bg-main) 5%, transparent);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">Burnout<span>Detect</span></div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="checkin.html">Check-in</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="focus.html">Focus</a></li>
+            <li><a href="relief.html">Relief</a></li>
+            <li><a href="research.html" class="active">Research</a></li>
+        </ul>
+        <div class="hamburger">
+            <span></span><span></span><span></span>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Research Section -->
+        <section id="research" class="view active fade-in">
+            <div class="container">
+                <div class="research-hero"></div>
+                <h2>Research & Methodology</h2>
+                <div class="research-grid" style="margin-top:2rem;">
+                    <div class="info-card stagger-item">
+                        <h3>What is Academic Burnout?</h3>
+                        <p>Academic burnout is a state of chronic exhaustion caused by prolonged stress. It goes beyond normal tiredness, leading to feeling overwhelmed, emotionally drained, and unable to meet constant demands.</p>
+                    </div>
+                    <div class="info-card stagger-item">
+                        <h3>Common Causes</h3>
+                        <ul>
+                            <li>Relentless academic pressure & deadlines</li>
+                            <li>Poor sleeping habits and sleep deprivation</li>
+                            <li>Social isolation and lack of support</li>
+                            <li>Excessive screen time causing mental fatigue</li>
+                        </ul>
+                    </div>
+                    <div class="info-card stagger-item">
+                        <h3>Effects on Students</h3>
+                        <ul>
+                            <li>Severe drop in academic performance</li>
+                            <li>Chronic stress, anxiety, and irritability</li>
+                            <li>Physical and mental fatigue</li>
+                            <li>Lack of motivation and procrastination</li>
+                        </ul>
+                    </div>
+                    <div class="info-card stagger-item">
+                        <h3>The Role of Perfectionism</h3>
+                        <p>Students who set unrealistically high expectations for themselves are at the highest risk. The fear of failure drives immense anxiety, causing continuous overwork without allowing the mind to rest or recover.</p>
+                    </div>
+                    <div class="info-card stagger-item">
+                        <h3>Coping Strategies</h3>
+                        <ul>
+                            <li><strong>Microbreaks:</strong> Use Pomodoro (e.g., 25m work, 5m rest).</li>
+                            <li><strong>Digital Detox:</strong> Avoid screens 1 hour before bed.</li>
+                            <li><strong>Movement:</strong> Light daily stretching or walking.</li>
+                            <li><strong>Mindfulness:</strong> Deep breathing exercises.</li>
+                        </ul>
+                    </div>
+                    <div class="info-card stagger-item">
+                        <h3>When to Seek Help?</h3>
+                        <p>If you experience prolonged insomnia, severe emotional numbness, loss of appetite, or persistent feelings of hopelessness, behavioral adjustments are not enough. Please reach out to a campus counselor or mental health professional immediately.</p>
+                    </div>
+                    <div class="info-card methodology stagger-item">
+                        <h3>Our Methodology</h3>
+                        <p>Our detection system collects daily self-reported behavioral metrics including sleep, study hours, breaks, and mood. We use a rule-based algorithm constructed upon psychological indicators to identify patterns of overwork and stress, ultimately outputting a concrete risk score from 0 to 100 with personalized remediation strategies.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="toast-container"></div>
+    <script src="script.js"></script>
+</body>
+</html>
